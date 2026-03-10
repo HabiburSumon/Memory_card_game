@@ -81,6 +81,8 @@ class HomeScreen extends StatelessWidget {
                   6,
                   Colors.red,
                 ),
+                const SizedBox(height: 8),
+                _buildCopyright()
               ],
             ),
           ),
@@ -137,6 +139,18 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+  Widget _buildCopyright() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10, top: 6),
+      child: Text(
+        '© ${DateTime.now().year} Habibur Sumon',
+        style: TextStyle(
+          fontSize: 12,
+          color: Colors.black.withOpacity(0.7),
         ),
       ),
     );

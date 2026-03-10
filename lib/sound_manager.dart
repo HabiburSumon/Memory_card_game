@@ -54,6 +54,7 @@ class SoundManager {
   void toggleSound() {
     _soundEnabled = !_soundEnabled;
     if (!_soundEnabled) {
+      stopBackgroundMusic();
       stopAll();
     }
   }
@@ -109,6 +110,7 @@ class SoundManager {
       await _backgroundPlayer.setReleaseMode(ReleaseMode.loop);
       await _backgroundPlayer.setVolume(0.3); // Lower volume for background
       await _backgroundPlayer.play(AssetSource('sounds/music/background.mp3'));
+      print('Playing background music');
     } catch (e) {
       if (kDebugMode) {
         print('Error playing background music: $e');

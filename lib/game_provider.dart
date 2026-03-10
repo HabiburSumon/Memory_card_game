@@ -96,6 +96,7 @@ class GameProvider extends ChangeNotifier {
       _cards.add(MemoryCard(id: i, imageAsset: selectedImages[i]));
       _cards.add(MemoryCard(id: i, imageAsset: selectedImages[i]));
     }
+    soundManager.playBackgroundMusic();
 
     // Shuffle cards
     _cards.shuffle(Random());
@@ -105,6 +106,7 @@ class GameProvider extends ChangeNotifier {
     }
 
     notifyListeners();
+
   }
 
   // Flip card logic
